@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7e8">
+<title>My Family · 英语互动课堂</title>
+<style>
+:root{--ink:#26334a;--muted:#6b7890;--blue:#5479e8;--blue2:#eaf0ff;--yellow:#ffd66b;--pink:#ffe8ed;--green:#dcf5e8;--paper:#fffdf8;--line:#e8eaf0;--shadow:0 10px 30px #34415c12}
+*{box-sizing:border-box} body{margin:0;background:#fff8ec;color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold","Microsoft YaHei",system-ui,sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,#ffe6a6,#ffefdb);padding:24px 18px 26px;border-radius:0 0 30px 30px}
+.wrap{max-width:850px;margin:auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{background:#fff9;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:800}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:18px 0 8px;color:#30466e}header p{margin:0;color:#59657a}
+.hero-emoji{font-size:48px}
+main{padding:18px 0 50px}.tabs{display:flex;gap:8px;overflow:auto;padding:5px 1px 13px;position:sticky;top:0;background:#fff8ec;z-index:4}
+.tab{border:0;border-radius:99px;padding:10px 15px;background:#fff;color:var(--ink);font-weight:800;white-space:nowrap;box-shadow:0 3px 10px #34415c0b;cursor:pointer}
+.tab.active{background:var(--blue);color:white}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:22px;padding:18px;margin:10px 0;box-shadow:var(--shadow)}
+h2{font-size:22px;margin:0 0 7px}h3{font-size:17px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.btn{border:0;border-radius:14px;padding:11px 15px;font-weight:800;background:var(--blue);color:white;cursor:pointer;font-size:14px}
+.btn.light{background:var(--blue2);color:#3654b4}.btn.yellow{background:#fff0c4;color:#76530b}.btn.green{background:#dcf5e8;color:#24764a}
+.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress{height:9px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6b91ff,#72d4a1);border-radius:20px;transition:.3s}
+.lesson{border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;background:#fff}
+.lesson .en{font-size:20px;font-weight:850;color:#30466e;margin:3px 0 5px}
+.lesson .zh{color:#59657a;margin-bottom:9px}
+.wordchips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.chip{border:0;border-radius:10px;background:#f0f3ff;color:#3654a4;padding:7px 10px;font-weight:800;cursor:pointer}
+.note{background:#fff7df;border-radius:14px;padding:12px;color:#6c551e;font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+.bigword{font-size:30px;font-weight:900;color:#3654b4}
+.wordgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.word{background:#f7f8ff;border:1px solid #e8ecff;border-radius:17px;padding:14px;text-align:center}
+.word .emoji{font-size:30px}.word button{margin-top:7px}
+.choice{display:block;width:100%;text-align:left;padding:12px 14px;border:2px solid #e9edf5;background:#fff;border-radius:14px;margin:8px 0;font-weight:700;color:var(--ink);cursor:pointer}
+.choice.selected{border-color:var(--blue);background:var(--blue2)}.choice.correct{border-color:#47b77b;background:#eaf9f0}.choice.wrong{border-color:#e98b8b;background:#fff0f0}
+.feedback{padding:11px 13px;border-radius:13px;margin-top:9px;background:#f2f5fa;font-size:14px}
+.step{display:flex;gap:12px;align-items:flex-start;margin:13px 0}.num{background:#ffe6a6;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+select{border:1px solid var(--line);border-radius:10px;padding:9px;background:white;color:var(--ink)}
+@media(max-width:520px){.wordgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.lesson .en{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><span class="tag">🌟 小小英语家 · Unit 5</span><span class="hero-emoji">👨‍👩‍👧‍👦</span></div>
+ <h1>My Family</h1><p>我的家庭 · 听一听、读一读、说一说、闯一闯！</p>
+</div></header>
+<main class="wrap">
+ <div class="tabs" role="tablist">
+  <button class="tab active" data-tab="start">🏠 课堂首页</button>
+  <button class="tab" data-tab="words">🧩 学单词</button>
+  <button class="tab" data-tab="read">🎧 课文带读</button>
+  <button class="tab" data-tab="practice">🗣️ 开口练习</button>
+  <button class="tab" data-tab="quiz">🏆 闯关测试</button>
+ </div>
+ <section class="panel active" id="start">
+  <div class="card">
+   <div class="between"><h2>欢迎来到 My Family 课堂！</h2><span style="font-size:32px">🎈</span></div>
+   <p class="sub">今天我们要学会介绍家庭成员，还要学会问“他是谁？她是谁？他们是谁？”</p>
+   <div class="note">👨‍🏫 小提示：先听老师读，再跟着读。每句话都可以多听几遍，不用着急！</div>
+   <div class="progress"><i id="totalProgress"></i></div>
+   <div class="between"><span class="small" id="progressText">学习进度：0 / 4 项</span><span class="small">慢慢来，你一定行！</span></div>
+  </div>
+  <div class="card">
+   <h3>🎯 今天的学习目标</h3>
+   <div class="step"><span class="num">1</span><div><b>认识家人</b><div class="small">dad、mum、brother、sister</div></div></div>
+   <div class="step"><span class="num">2</span><div><b>分清三个词</b><div class="small">he 是他，she 是她，they 是他们</div></div></div>
+   <div class="step"><span class="num">3</span><div><b>读懂课文</b><div class="small">听标准发音，逐句理解和跟读</div></div></div>
+   <div class="step"><span class="num">4</span><div><b>自己回答问题</b><div class="small">完成练习和小测验</div></div></div>
+   <button class="btn" onclick="showTab('words')">开始上课 →</button>
+  </div>
+  <div class="card">
+   <h3>🔊 语音设置</h3>
+   <p class="sub">网页使用设备/浏览器自带的英语语音。首次播放时，请允许设备发声。</p>
+   <div class="row"><label for="rate">朗读速度</label><select id="rate"><option value=".65">慢速 · 0.65倍</option><option value=".8" selected>较慢 · 0.8倍</option><option value="1">正常 · 1倍</option></select><button class="btn light" onclick="speak('Hello! My family.',true)">试听英语声音 🔊</button></div>
+   <p class="small" id="voiceInfo">正在检查英语语音…</p>
+  </div>
+ </section>
+ <section class="panel" id="words">
+  <div class="card">
+   <h2>🧩 第一关：认识家庭成员</h2><p class="sub">点击单词卡片上的按钮，听一听它怎么读。</p>
+   <div class="wordgrid" id="wordGrid"></div>
+  </div>
+  <div class="card">
+   <h2>🌈 三个重要的小伙伴</h2>
+   <div class="lesson"><div class="bigword">He</div><b>他</b><p class="sub">指一个男生或男人。例：He is my dad.</p><button class="btn light" onclick="speak('He')">🔊 听发音</button></div>
+   <div class="lesson"><div class="bigword">She</div><b>她</b><p class="sub">指一个女生或女人。例：She is my mum.</p><button class="btn light" onclick="speak('She')">🔊 听发音</button></div>
+   <div class="lesson"><div class="bigword">They</div><b>他们 / 她们</b><p class="sub">指两个人或更多人。例：They are my family.</p><button class="btn light" onclick="speak('They')">🔊 听发音</button></div>
+   <div class="note">记忆口诀：一个男生 He，一个女生 She，好几个人 They！</div>
+   <button class="btn" onclick="markDone('words');showTab('read')">我认识这些单词了，去读课文 →</button>
+  </div>
+ </section>
+ <section class="panel" id="read">
+  <div class="card">
+   <h2>🎧 第二关：课文逐句带读</h2>
+   <p class="sub">点“听整句”听完整句子；点“分段读”跟着一小段一小段读。读完可点击“我会读了”。</p>
+   <div class="row"><button class="btn light" onclick="speakAll()">▶ 从头听整篇</button><button class="btn yellow" onclick="stopSpeak()">■ 停止</button></div>
+   <div id="lessonList"></div>
+   <div class="note">📌 小窍门：先听一遍，再自己读一遍。可以把速度调慢，多听几次。</div>
+   <button class="btn" onclick="markDone('read');showTab('practice')">我读完了，去开口练习 →</button>
+  </div>
+  <div class="card">
+   <h3>📖 课文里的重要词语</h3>
+   <p><b>in the picture</b> = 在图画 / 照片里</p><p><b>who</b> = 谁　 <b>my</b> = 我的　 <b>here</b> = 这里</p><p><b>all</b> = 都　 <b>family</b> = 家庭 / 家人</p>
+  </div>
+ </section>
+ <section class="panel" id="practice">
+  <div class="card">
+   <h2>🗣️ 第三关：像小老师一样说英语</h2>
+   <p class="sub">先听问题，再看提示，试着大声回答。可以点击播放按钮听示范。</p>
+   <div class="lesson"><h3>问题一：问一个男生</h3><div class="en">Who is he?</div><div class="zh">他是谁？</div><button class="btn light" onclick="speak('Who is he?')">🔊 听问题</button><p><b>回答示范：</b> He is my brother.</p><button class="btn green" onclick="speak('He is my brother.')">🔊 听回答</button></div>
+   <div class="lesson"><h3>问题二：问一个女生</h3><div class="en">Who is she?</div><div class="zh">她是谁？</div><button class="btn light" onclick="speak('Who is she?')">🔊 听问题</button><p><b>回答示范：</b> She is my sister.</p><button class="btn green" onclick="speak('She is my sister.')">🔊 听回答</button></div>
+   <div class="lesson"><h3>问题三：问好几个人</h3><div class="en">Who are they?</div><div class="zh">他们是谁？</div><button class="btn light" onclick="speak('Who are they?')">🔊 听问题</button><p><b>回答示范：</b> They are all my family.</p><button class="btn green" onclick="speak('They are all my family.')">🔊 听回答</button></div>
+   <div class="note">👪 亲子小游戏：家长指着全家福里的爸爸、妈妈或兄弟姐妹提问，让孩子用英语回答。</div>
+   <button class="btn" onclick="markDone('practice');showTab('quiz')">我练习好了，去闯关 →</button>
+  </div>
+ </section>
+ <section class="panel" id="quiz">
+  <div class="card">
+   <h2>🏆 第四关：英语小测验</h2><p class="sub">每题选一个答案。提交后会告诉你哪里答对了，以及为什么。</p>
+   <div id="quizArea"></div>
+   <div class="row"><button class="btn" id="submitQuiz" onclick="submitQuiz()">检查答案</button><button class="btn light" onclick="resetQuiz()">重新答题</button></div>
+   <div id="quizResult"></div>
+   <button class="btn green" id="finishBtn" style="display:none;margin-top:14px" onclick="markDone('quiz');showTab('start')">完成学习，回到首页 🎉</button>
+  </div>
+  <div class="card"><h3>⭐ 今天要记住的句子</h3><p><b>Who is he?</b> — 他是谁？</p><p><b>Who is she?</b> — 她是谁？</p><p><b>Who are they?</b> — 他们是谁？</p><p><b>They are all my family.</b> — 他们都是我的家人。</p></div>
+ </section>
+</main>
+<footer>My Family · 小朋友英语互动课堂<br>语音效果取决于当前手机或浏览器提供的英语语音。</footer>
+<script>
+const words=[
+ {w:'family',zh:'家庭；家人',emoji:'🏡',hint:'family means 家庭。'},
+ {w:'dad',zh:'爸爸',emoji:'👨',hint:'dad means 爸爸。'},
+ {w:'mum',zh:'妈妈',emoji:'👩',hint:'mum means 妈妈。'},
+ {w:'brother',zh:'哥哥；弟弟',emoji:'👦',hint:'brother means 兄弟，不区分哥哥或弟弟。'},
+ {w:'sister',zh:'姐姐；妹妹',emoji:'👧',hint:'sister means 姐妹，不区分姐姐或妹妹。'},
+ {w:'teacher',zh:'老师',emoji:'🧑‍🏫',hint:'teacher means 老师。'},
+ {w:'classmate',zh:'同学',emoji:'🧒',hint:'classmate means 同学。'}
+];
+const lessons=[
+ ['In the picture, who is he?','在图画里，他是谁？','In the picture / who / is he?','in the picture = 在图画里；who = 谁；he = 他。'],
+ ['In the picture, who is she?','在图画里，她是谁？','In the picture / who / is she?','she = 她。问女生时用 she。'],
+ ['He is my brother.','他是我的哥哥（或弟弟）。','He / is / my brother.','He = 他；is = 是；my = 我的；brother = 兄弟。'],
+ ['This is my sister here.','这里这位是我的姐姐（或妹妹）。','This is / my sister / here.','This = 这；my = 我的；sister = 姐妹；here = 这里。'],
+ ['In the picture, who is she?','在图画里，她是谁？','In the picture / who / is she?','再读一次，注意 she 表示“她”。'],
+ ['In the picture, who is he?','在图画里，他是谁？','In the picture / who / is he?','再读一次，注意 he 表示“他”。'],
+ ['She is my mum.','她是我的妈妈。','She / is / my mum.','She = 她；mum = 妈妈。'],
+ ['This is my dad here.','这里这位是我的爸爸。','This is / my dad / here.','dad = 爸爸。'],
+ ['Who is he? Who is she?','他是谁？她是谁？','Who is he? / Who is she?','两个问题：先问男生，再问女生。'],
+ ["He's my dad. She's my mum.","他是我的爸爸。她是我的妈妈。","He is my dad / She is my mum.","He’s means He is; She’s means She is."],
+ ["He's my brother. She's my sister.","他是我的哥哥（弟弟）。她是我的姐姐（妹妹）。","He is my brother / She is my sister.","brother = 兄弟；sister = 姐妹。"],
+ ['They are all my family.','他们都是我的家人。','They are / all / my family.','They = 他们；are = 是；all = 都；family = 家人。'],
+ ['Who is he? Who is she?','他是谁？她是谁？','Who is he? / Who is she?','再读一次，试着不看中文理解。'],
+ ["He's my dad. He's my teacher.","他是我的爸爸。他是我的老师。","He is my dad / He is my teacher.","teacher = 老师。此处按课本原文朗读。"],
+ ["She's my sister. She's my classmate.","她是我的姐姐（妹妹）。她是我的同学。","She is my sister / She is my classmate.","classmate = 同学。此处按课本原文朗读。"],
+ ['They are all my family.','他们都是我的家人。','They are / all / my family.','再读一次，完成课文。']
+];
+const qs=[
+ {q:'He 是什么意思？',opts:['她','他','他们'],a:1,why:'He 用来表示一个男生或男人。'},
+ {q:'“妈妈”用英语怎么说？',opts:['dad','brother','mum'],a:2,why:'mum 是妈妈，dad 是爸爸。'},
+ {q:'Who is she? 是什么意思？',opts:['他是谁？','她是谁？','他们是谁？'],a:1,why:'she 表示“她”，who 表示“谁”。'},
+ {q:'He is my brother. 是什么意思？',opts:['他是我的爸爸。','他是我的哥哥或弟弟。','她是我的姐姐。'],a:1,why:'brother 表示兄弟，不区分哥哥或弟弟。'},
+ {q:'They are all my family. 是什么意思？',opts:['他们都是我的家人。','她是我的妈妈。','他是我的老师。'],a:0,why:'They 表示他们，all 表示都，family 表示家人。'}
+];
+let voices=[];
+function loadVoices(){voices=speechSynthesis.getVoices();const en=voices.filter(v=>/^en/i.test(v.lang));document.getElementById('voiceInfo').textContent=en.length?'已找到英语语音：'+en.slice(0,3).map(v=>v.name).join('、')+'。':'暂未检测到英语语音，将尝试使用设备默认语音。';}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}else{document.getElementById('voiceInfo').textContent='当前浏览器不支持网页朗读，请换用 Safari 或 Chrome。'}
+function speak(text,force=false){if(!('speechSynthesis'in window)){alert('当前浏览器不支持语音朗读，请换用 Safari 或 Chrome。');return}if(force)speechSynthesis.cancel();else speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:'en-US';u.rate=parseFloat(document.getElementById('rate').value);u.pitch=1.03;speechSynthesis.speak(u)}
+function stopSpeak(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+function speakAll(){stopSpeak();let i=0;function next(){if(i>=lessons.length)return;const u=new SpeechSynthesisUtterance(lessons[i][0]);const v=voices.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:'en-US';u.rate=parseFloat(document.getElementById('rate').value);u.onend=()=>{i++;next()};speechSynthesis.speak(u)}next()}
+function jsArg(s){return "'"+String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'"}
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));stopSpeak();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.getElementById('wordGrid').innerHTML=words.map(x=>`<div class="word"><div class="emoji">${x.emoji}</div><div class="bigword" style="font-size:23px">${x.w}</div><b>${x.zh}</b><br><button class="btn light" onclick="speak('${x.w.replace(/'/g,"\\'")}')">🔊 听一听</button></div>`).join('');
+document.getElementById('lessonList').innerHTML=lessons.map((x,i)=>`<div class="lesson"><div class="between"><span class="tag">第 ${i+1} 句</span><button class="btn light" onclick="speak(${jsArg(x[0])})">🔊 听整句</button></div><div class="en">${x[0]}</div><div class="zh">${x[1]}</div><div class="wordchips">${x[2].split(' / ').map(part=>`<button class="chip" onclick="speak(${jsArg(part)})">${part}</button>`).join('')}</div><details><summary class="small">看看单词和句型解释</summary><p class="small">${x[3]}</p></details></div>`).join('');
+document.getElementById('quizArea').innerHTML=qs.map((q,i)=>`<div class="lesson" id="q${i}"><b>${i+1}. ${q.q}</b>${q.opts.map((o,j)=>`<button class="choice" data-q="${i}" data-a="${j}" onclick="choose(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div class="feedback" id="f${i}" style="display:none"></div></div>`).join('');
+let picks={};
+function choose(i,j){picks[i]=j;document.querySelectorAll(`[data-q="${i}"]`).forEach(b=>b.classList.toggle('selected',Number(b.dataset.a)===j));}
+function submitQuiz(){if(Object.keys(picks).length!==qs.length){document.getElementById('quizResult').innerHTML='<div class="feedback">还差几题没有选择哦，请完成所有题目再检查！</div>';return}let score=0;qs.forEach((q,i)=>{let ok=picks[i]===q.a;if(ok)score++;document.querySelectorAll(`[data-q="${i}"]`).forEach(b=>{b.disabled=true;if(Number(b.dataset.a)===q.a)b.classList.add('correct');else if(Number(b.dataset.a)===picks[i])b.classList.add('wrong')});let f=document.getElementById('f'+i);f.style.display='block';f.textContent=(ok?'答对啦！🎉 ':'再记一记。正确答案：'+q.opts[q.a]+'。')+q.why});document.getElementById('quizResult').innerHTML=`<div class="feedback"><b>你答对了 ${score} / ${qs.length} 题！${score===5?'太棒了，满分小明星！🌟':'继续努力，再复习一次就会更棒！'}</b></div>`;document.getElementById('submitQuiz').disabled=true;document.getElementById('finishBtn').style.display='inline-block';}
+function resetQuiz(){picks={};document.getElementById('quizArea').innerHTML=qs.map((q,i)=>`<div class="lesson" id="q${i}"><b>${i+1}. ${q.q}</b>${q.opts.map((o,j)=>`<button class="choice" data-q="${i}" data-a="${j}" onclick="choose(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div class="feedback" id="f${i}" style="display:none"></div></div>`).join('');document.getElementById('quizResult').innerHTML='';document.getElementById('submitQuiz').disabled=false;document.getElementById('finishBtn').style.display='none'}
+let done=new Set();function markDone(k){done.add(k);document.getElementById('totalProgress').style.width=(done.size/4*100)+'%';document.getElementById('progressText').textContent=`学习进度：${done.size} / 4 项`;if(done.size===4)document.getElementById('progressText').textContent='🎉 全部完成！你真棒！'}
+</script>
+</body></html>
